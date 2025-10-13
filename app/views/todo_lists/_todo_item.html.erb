@@ -1,0 +1,9 @@
+<li class="list-group-item d-flex align-items-center" id="<%= dom_id(item) %>">
+  <% if item.completed %>
+    <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+    <span class="text-decoration-line-through text-muted"><%= item.description %></span>
+  <% else %>
+    <i class="bi bi-circle text-secondary me-3 fs-5"></i>
+    <span><%= item.description %></span>
+  <% end %>
+</li>

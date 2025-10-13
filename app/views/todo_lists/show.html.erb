@@ -1,3 +1,5 @@
+<%= turbo_stream_from "todo_list_#{@todo_list.id}" %>
+
 <div class="mb-4">
   <%= link_to '← Back to Lists', todo_lists_path, class: 'btn btn-outline-secondary btn-sm' %>
 </div>
@@ -9,22 +11,15 @@
 </div>
 
 <div class="card shadow-sm">
-  <div class="card-header bg-white">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
     <h5 class="mb-0">Items</h5>
+    <%= render partial: "complete_all_button", locals: { todo_list: @todo_list, loading: false } %>
   </div>
   <div class="card-body">
     <% if @todo_list.todo_items.any? %>
       <ul class="list-group list-group-flush">
         <% @todo_list.todo_items.each do |item| %>
-          <li class="list-group-item d-flex align-items-center">
-            <% if item.completed %>
-              <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
-              <span class="text-decoration-line-through text-muted"><%= item.description %></span>
-            <% else %>
-              <i class="bi bi-circle text-secondary me-3 fs-5"></i>
-              <span><%= item.description %></span>
-            <% end %>
-          </li>
+          <%= render partial: "todo_item", locals: { item: item } %>
         <% end %>
       </ul>
     <% else %>

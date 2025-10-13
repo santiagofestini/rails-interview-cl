@@ -16,4 +16,10 @@ class TodoListsController < ApplicationController
 
     respond_to :html
   end
+
+  def complete_all
+    @todo_list = TodoList.find(params[:id])
+    TodoItems::CompleteAll.with(todo_list: @todo_list)
+    head :ok
+  end
 end

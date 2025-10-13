@@ -1,0 +1,14 @@
+<div id="complete_all_button">
+  <% if todo_list.todo_items.where(completed: false).any? && !loading %>
+    <%= button_to "Complete All", complete_all_todo_list_path(todo_list), 
+        method: :post,
+        class: "btn btn-sm btn-success",
+        form: { data: { turbo_stream: true } } %>
+  <% elsif loading %>
+    <button class="btn btn-sm btn-success" disabled>
+      <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+      Processing...
+    </button>
+  <% end %>
+</div>
+
