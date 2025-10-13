@@ -1,0 +1,35 @@
+<div class="mb-4">
+  <%= link_to '← Back to Lists', todo_lists_path, class: 'btn btn-outline-secondary btn-sm' %>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h1 class="h3 mb-0"><%= @todo_list.name %></h1>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white">
+    <h5 class="mb-0">Items</h5>
+  </div>
+  <div class="card-body">
+    <% if @todo_list.todo_items.any? %>
+      <ul class="list-group list-group-flush">
+        <% @todo_list.todo_items.each do |item| %>
+          <li class="list-group-item d-flex align-items-center">
+            <% if item.completed %>
+              <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+              <span class="text-decoration-line-through text-muted"><%= item.description %></span>
+            <% else %>
+              <i class="bi bi-circle text-secondary me-3 fs-5"></i>
+              <span><%= item.description %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-muted mb-0">No items yet.</p>
+    <% end %>
+  </div>
+</div>
+

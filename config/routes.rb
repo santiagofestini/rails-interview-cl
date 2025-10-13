@@ -8,5 +8,5 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :todo_lists, only: %i[index new], path: :todolists
+  resources :todo_lists, only: %i[index new show], path: :todolists
 end
