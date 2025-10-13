@@ -72,4 +72,7 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   gem "webdrivers"
+
+  # Additional matchers for testing, url: https://github.com/thoughtbot/shoulda-matchers
+  gem "shoulda-matchers"
 end
