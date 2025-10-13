@@ -12,8 +12,8 @@ module ErrorHandler
     raise ActionController::RoutingError.new("Not supported format")
   end
 
-  def render_unprocessable_entity
-    render status: :unprocessable_entity, message: "Unprocessable Entity"
+  def render_unprocessable_entity(exception)
+    render json: { errors: exception.record.errors.full_messages }, status: :unprocessable_entity
   end
 
   def render_not_found(exception)

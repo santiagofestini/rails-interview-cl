@@ -8,7 +8,6 @@ module Api
 
     def create
       @todo_item = todo_list.todo_items.create!(todo_item_params)
-
       respond_to :json
     end
 
