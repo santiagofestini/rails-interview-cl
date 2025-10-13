@@ -1,6 +1,5 @@
 module Api
-  class TodoListsController < ApplicationController
-    # GET /api/todolists
+  class TodoListsController < ApiController
     def index
       @todo_lists = TodoList.all
 
